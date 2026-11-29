@@ -1,0 +1,33 @@
+# dependencies
+node_modules/
+/.pnp
+.pnp.*
+
+# next.js & build outputs
+.next/
+out/
+/build
+
+# vercel
+.vercel/
+
+# local JSON database saves
+.data/
+
+# environment & secrets
+.env
+.env.local
+.env.*.local
+.env*.local
+
+# logs & debug
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# os & typescript cache
+.DS_Store
+*.pem
+*.tsbuildinfo
+next-env.d.ts

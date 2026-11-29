@@ -1,0 +1,332 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-pixel: var(--font-pixel), "Press Start 2P", monospace;
+  --font-sans: var(--font-mono-body), "JetBrains Mono", ui-monospace, monospace;
+  --font-retro: var(--font-vt323), "VT323", monospace;
+}
+
+:root {
+  --bg-void: #0b0e17;
+  --bg-surface: #14182b;
+  --bg-surface-alt: #1b213b;
+  --border-pixel: #36416b;
+  --border-highlight: #5a6aa8;
+  --accent-gold: #facc15;
+  --accent-hp: #f43f5e;
+  --accent-xp: #22d3ee;
+  --accent-str: #fb7185;
+  --accent-int: #38bdf8;
+  --accent-wis: #c084fc;
+  --accent-vit: #4ade80;
+}
+
+html,
+body {
+  background-color: var(--bg-void);
+  overscroll-behavior-y: none;
+}
+
+/* Subtle dark arcade grid background */
+body {
+  background-color: var(--bg-void);
+  background-image:
+    radial-gradient(circle at 20% 0%, rgba(56, 189, 248, 0.08), transparent 45%),
+    radial-gradient(circle at 85% 15%, rgba(192, 132, 252, 0.08), transparent 45%),
+    linear-gradient(rgba(54, 65, 107, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(54, 65, 107, 0.08) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 24px 24px, 24px 24px;
+}
+
+/* Crisp 16-bit Pixel Panel */
+.pixel-panel {
+  background-color: var(--bg-surface);
+  border: 3px solid var(--border-pixel);
+  box-shadow:
+    inset 0 2px 0 0 rgba(255, 255, 255, 0.07),
+    inset 0 -3px 0 0 rgba(0, 0, 0, 0.4),
+    4px 4px 0 0 #05060c;
+}
+
+.pixel-panel-inset {
+  background-color: #0e1120;
+  border: 2px solid #2a3356;
+  box-shadow: inset 0 2px 0 0 rgba(0, 0, 0, 0.55);
+}
+
+.pixel-btn {
+  border: 2px solid currentColor;
+  box-shadow:
+    inset 0 2px 0 0 rgba(255, 255, 255, 0.22),
+    inset 0 -2px 0 0 rgba(0, 0, 0, 0.35),
+    3px 3px 0 0 #05060c;
+  transition: transform 60ms steps(2), box-shadow 60ms steps(2), filter 80ms;
+}
+
+.pixel-btn:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+.pixel-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow:
+    inset 0 2px 0 0 rgba(0, 0, 0, 0.35),
+    1px 1px 0 0 #05060c;
+}
+
+.pixel-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.font-pixel {
+  font-family: var(--font-pixel), monospace;
+}
+
+.font-retro {
+  font-family: var(--font-vt323), monospace;
+}
+
+/* Stepped 16-bit animations for PixelHeroCard */
+@keyframes pixel-breathe {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-1px);
+  }
+}
+
+@keyframes pixel-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-1.5px);
+  }
+}
+
+@keyframes pixel-flicker {
+  0%, 100% {
+    opacity: 1;
+  }
+  25% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.9;
+  }
+  75% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes pixel-twinkle {
+  0%, 100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes pixel-aurora {
+  0%, 100% {
+    opacity: 0.55;
+    transform: translateX(0px);
+  }
+  50% {
+    opacity: 0.95;
+    transform: translateX(1px);
+  }
+}
+
+@keyframes pixel-lightning {
+  0%, 82%, 100% {
+    opacity: 0.12;
+  }
+  86%, 92% {
+    opacity: 1;
+  }
+  89% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes streak-aura-pulse {
+  0%, 100% {
+    box-shadow:
+      0 0 0 2px #facc15,
+      0 0 14px rgba(250, 204, 21, 0.55),
+      0 0 28px rgba(249, 115, 22, 0.35),
+      4px 4px 0 0 #05060c;
+  }
+  50% {
+    box-shadow:
+      0 0 0 2px #fde047,
+      0 0 22px rgba(250, 204, 21, 0.85),
+      0 0 38px rgba(34, 211, 238, 0.35),
+      4px 4px 0 0 #05060c;
+  }
+}
+
+/* Secret Lv 100 Ascended shimmering prismatic card frame */
+@keyframes ascended-shimmer {
+  0%, 100% {
+    border-color: #22d3ee;
+    box-shadow:
+      0 0 0 2px #f472b6,
+      0 0 18px rgba(34, 211, 238, 0.75),
+      0 0 36px rgba(244, 114, 182, 0.55),
+      4px 4px 0 0 #05060c;
+  }
+  33% {
+    border-color: #f472b6;
+    box-shadow:
+      0 0 0 2px #facc15,
+      0 0 22px rgba(244, 114, 182, 0.85),
+      0 0 40px rgba(168, 85, 247, 0.65),
+      4px 4px 0 0 #05060c;
+  }
+  66% {
+    border-color: #facc15;
+    box-shadow:
+      0 0 0 2px #22d3ee,
+      0 0 22px rgba(250, 204, 21, 0.85),
+      0 0 40px rgba(34, 211, 238, 0.6),
+      4px 4px 0 0 #05060c;
+  }
+}
+
+@keyframes ascended-badge-glow {
+  0%, 100% {
+    color: #fef08a;
+    border-color: #22d3ee;
+    background-color: rgba(49, 16, 84, 0.92);
+  }
+  50% {
+    color: #f0abfc;
+    border-color: #facc15;
+    background-color: rgba(20, 24, 68, 0.92);
+  }
+}
+
+@keyframes pixel-sweat-drop {
+  0% {
+    transform: translateY(0px);
+    opacity: 0.95;
+  }
+  65% {
+    transform: translateY(2px);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(3px);
+    opacity: 0.25;
+  }
+}
+
+@keyframes exhausted-badge-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.65);
+    filter: brightness(1);
+  }
+  50% {
+    box-shadow: 0 0 10px 2px rgba(244, 63, 94, 0.75);
+    filter: brightness(1.18);
+  }
+}
+
+@keyframes hp-warning-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.25);
+    border-color: rgba(251, 191, 36, 0.65);
+  }
+  50% {
+    box-shadow: 0 0 8px 1px rgba(251, 191, 36, 0.65);
+    border-color: rgba(253, 224, 71, 0.95);
+  }
+}
+
+@keyframes hp-danger-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.35);
+    border-color: rgba(244, 63, 94, 0.75);
+  }
+  50% {
+    box-shadow: 0 0 10px 1px rgba(244, 63, 94, 0.8);
+    border-color: rgba(251, 113, 133, 1);
+  }
+}
+
+.animate-pixel-breathe {
+  animation: pixel-breathe 1.6s steps(2, end) infinite;
+}
+
+.animate-pixel-float {
+  animation: pixel-float 2.2s steps(3, end) infinite;
+}
+
+.animate-pixel-flicker {
+  animation: pixel-flicker 0.9s steps(3, end) infinite;
+}
+
+.animate-pixel-flicker-slow {
+  animation: pixel-flicker 1.5s steps(2, end) infinite;
+}
+
+.animate-pixel-twinkle {
+  animation: pixel-twinkle 2.4s steps(2, end) infinite;
+}
+
+.animate-pixel-aurora {
+  animation: pixel-aurora 3.2s steps(4, end) infinite;
+}
+
+.animate-pixel-lightning {
+  animation: pixel-lightning 3.8s steps(3, end) infinite;
+}
+
+.streak-aura-frame {
+  animation: streak-aura-pulse 1.8s steps(4, end) infinite;
+}
+
+.ascended-card-frame {
+  animation: ascended-shimmer 2.6s steps(6, end) infinite;
+}
+
+.animate-ascended-badge {
+  animation: ascended-badge-glow 1.8s steps(4, end) infinite;
+}
+
+.animate-pixel-sweat {
+  animation: pixel-sweat-drop 1.4s steps(3, end) infinite;
+}
+
+.animate-exhausted-badge {
+  animation: exhausted-badge-pulse 1.5s steps(3, end) infinite;
+}
+
+.animate-hp-warning-pulse {
+  animation: hp-warning-pulse 1.8s ease-in-out infinite;
+}
+
+.animate-hp-danger-pulse {
+  animation: hp-danger-pulse 1.3s ease-in-out infinite;
+}
+
+/* Custom thin pixel scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0b0e17;
+}
+::-webkit-scrollbar-thumb {
+  background: #36416b;
+  border: 1px solid #0b0e17;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #5a6aa8;
+}

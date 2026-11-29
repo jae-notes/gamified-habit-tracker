@@ -1,0 +1,18 @@
+{
+  "name": "Pixel Quest",
+  "short_name": "Pixel Quest",
+  "description": "Retro 16-bit Pixel RPG habit tracker with an AI Game Master and procedural hero evolution.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0e17",
+  "theme_color": "#0b0e17",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
